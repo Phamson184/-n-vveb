@@ -37,27 +37,19 @@
         <button type="button" id="togglePw" aria-label="Hiện hoặc ẩn mật khẩu"><i class="fa-regular fa-eye"></i></button></div></div>
     <button class="btn-brand w-100 justify-content-center" id="btnLogin" type="submit">Đăng nhập</button>
   </form>
-        <div class="mt-3 p-3 rounded-3 border bg-light small" id="quickAccountsBox">
-          <div class="fw-bold text-dark mb-2"><i class="fa-solid fa-key me-1 text-success"></i> Đăng nhập nhanh theo 2 vai trò giả định Nhà thuốc GPP:</div>
-          <div class="d-grid gap-2">
-            <button type="button" class="btn btn-sm btn-outline-dark text-start d-flex justify-content-between align-items-center"
-              onclick="quickFillLogin('NV001', 'dispatchEvent')">
-              <span><strong>NV001</strong> · Quản trị (Chủ cơ sở &amp; Quản lý chuyên môn)</span>
-              <span class="badge bg-dark">ADMIN</span>
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-primary text-start d-flex justify-content-between align-items-center"
-              onclick="quickFillLogin('NV002', 'dispatchEvent')">
-              <span><strong>NV002</strong> · Dược sĩ đứng quầy (Cấp phát &amp; Bán theo đơn)</span>
-              <span class="badge bg-primary">PHARMACIST</span>
-            </button>
-          </div>
-          <div class="text-muted mt-2" style="font-size:11px;">* Mật khẩu: <code>dispatchEvent</code>. Dược sĩ đứng quầy có Chứng chỉ hành nghề dược, được ủy quyền chuyên môn khi vắng mặt; Chủ cơ sở xuất trình sổ điện tử trên <code>audit.html</code> khi thanh tra.</div>
-        </div>
-
-
-        
-
-  <div class="demo d-none" id="demo"><button type="button" id="btnDemo">Điền tài khoản demo (chỉ dùng khi phát triển)</button></div>
+  <div class="demo d-none text-start mt-3 p-2 rounded border bg-light" id="demo">
+    <div class="fw-semibold small text-muted mb-2">Đăng nhập nhanh (2 vai trò giả định Nhà thuốc GPP):</div>
+    <div class="d-grid gap-1">
+      <button type="button" class="btn btn-sm btn-outline-dark text-start d-flex justify-content-between align-items-center" id="btnDemoAdmin">
+        <span><strong>admin</strong> · Quản trị (Chủ cơ sở &amp; Quản lý chuyên môn)</span>
+        <span class="badge bg-dark">ADMIN</span>
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-primary text-start d-flex justify-content-between align-items-center" id="btnDemoPharm">
+        <span><strong>duocsi01</strong> · Dược sĩ đứng quầy (Bán theo đơn &amp; Cấp phát)</span>
+        <span class="badge bg-primary">PHARMACIST</span>
+      </button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -79,7 +71,8 @@ $('togglePw').addEventListener('click', () => {
   const p = $('password'); const show = p.type === 'password'; p.type = show ? 'text' : 'password';
   $('togglePw').innerHTML = '<i class="fa-regular ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
 });
-$('btnDemo').addEventListener('click', () => { $('username').value = 'duocsi01'; $('password').value = '123456'; $('password').focus(); });
+$('btnDemoAdmin')?.addEventListener('click', () => { $('username').value = 'admin'; $('password').value = '123456'; $('btnLogin').click(); });
+$('btnDemoPharm')?.addEventListener('click', () => { $('username').value = 'duocsi01'; $('password').value = '123456'; $('btnLogin').click(); });
 
 $('frm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -98,28 +91,5 @@ $('frm').addEventListener('submit', async e => {
   } finally { btn.disabled = false; btn.textContent = 'Đăng nhập'; }
 });
 </script>
-
-<script id="quickLoginHelper">
-  function quickFillLogin(user, pass) {
-    const form = document.querySelector('form');
-    const uInp = document.querySelector('#username, #inpUsername, input[name="username"], input[type="text"]');
-    const pInp = document.querySelector('#password, #inpPassword, input[name="password"], input[type="password"]');
-    if (uInp) {
-      uInp.value = user;
-      uInp.dispatchEvent(new Event('input', { bubbles: true }));
-      uInp.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    if (pInp) {
-      pInp.value = pass;
-      pInp.dispatchEvent(new Event('input', { bubbles: true }));
-      pInp.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    if (form) {
-      if (typeof form.requestSubmit === 'function') form.requestSubmit();
-      else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    }
-  }
-</script>
-
 </body>
 </html>
