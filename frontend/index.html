@@ -104,7 +104,7 @@
       <div class="nav-group">Kho dược &amp; Pháp lý</div>
       <a class="nav-item" href="products.html"><i class="fa-solid fa-pills" aria-hidden="true"></i> Danh mục &amp; DDI</a>
       <a class="nav-item" href="inventory.html" data-roles="ADMIN,PHARMACIST,WAREHOUSE,CASHIER"><i
-          class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Kho FEFO &amp; TT 20/2017</a>
+          class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Kho FEFO &amp; TT 18/2026/TT-BYT</a>
       <a class="nav-item" href="audit.html" data-roles="ADMIN"><i
           class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Thanh tra Temporal</a>
 
@@ -161,7 +161,7 @@
 
           <div class="kpi-compact">
             <div class="kpi-compact-top">
-              <span>Dược lâm sàng &amp; TT 20/2017</span>
+              <span>Dược lâm sàng &amp; TT 18/2026/TT-BYT</span>
               <i class="fa-solid fa-shield-halved text-primary"></i>
             </div>
             <div class="kpi-compact-val text-primary" id="kpiClinicalStat">0 BN</div>
@@ -557,7 +557,7 @@
         document.getElementById('kpiClinicalStat').textContent = ptRes.status === 'fulfilled'
           ? `${ptList.length} hồ sơ BN`
           : `${ctrlDrugsCount} thuốc KSĐB`;
-        document.getElementById('kpiClinicalSub').textContent = `${ctrlDrugsCount} thuốc KSĐB · ${tt20List.length} bút toán sổ TT 20/2017`;
+        document.getElementById('kpiClinicalSub').textContent = `${ctrlDrugsCount} thuốc KSĐB · ${tt20List.length} bút toán sổ TT 18/2026/TT-BYT`;
 
         // Render Bieu do
         renderTimelineChart('7d');

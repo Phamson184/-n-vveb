@@ -37,6 +37,25 @@
         <button type="button" id="togglePw" aria-label="Hiện hoặc ẩn mật khẩu"><i class="fa-regular fa-eye"></i></button></div></div>
     <button class="btn-brand w-100 justify-content-center" id="btnLogin" type="submit">Đăng nhập</button>
   </form>
+        <div class="mt-3 p-3 rounded-3 border bg-light small" id="quickAccountsBox">
+          <div class="fw-bold text-dark mb-2"><i class="fa-solid fa-key me-1 text-teal"></i> Tài khoản phân quyền giả định Nhà thuốc GPP (Bấm điền nhanh):</div>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-sm btn-outline-dark text-start d-flex justify-content-between align-items-center"
+              onclick="(function(){const u=document.querySelector('input[type=text],#username,#inpUsername');const p=document.querySelector('input[type=password],#password,#inpPassword');if(u){u.value='NV001';u.dispatchEvent(new Event('input',{bubbles:true}));}if(p){p.value='admin123';p.dispatchEvent(new Event('input',{bubbles:true}));}})();">
+              <span><strong>NV001</strong> · Quản trị (Chủ cơ sở &amp; Quản lý chuyên môn)</span>
+              <span class="badge bg-dark">ADMIN</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary text-start d-flex justify-content-between align-items-center"
+              onclick="(function(){const u=document.querySelector('input[type=text],#username,#inpUsername');const p=document.querySelector('input[type=password],#password,#inpPassword');if(u){u.value='NV002';u.dispatchEvent(new Event('input',{bubbles:true}));}if(p){p.value='admin123';p.dispatchEvent(new Event('input',{bubbles:true}));}})();">
+              <span><strong>NV002</strong> · Dược sĩ đứng quầy (Cấp phát &amp; Bán theo đơn)</span>
+              <span class="badge bg-primary">PHARMACIST</span>
+            </button>
+          </div>
+          <div class="text-muted mt-2" style="font-size:11px;">* Ghi chú pháp lý: Dược sĩ đứng quầy có Chứng chỉ hành nghề dược, được ủy quyền chuyên môn khi vắng mặt; Chủ cơ sở trực tiếp xuất trình sổ điện tử trên <code>audit.html</code> khi thanh tra.</div>
+        </div>
+
+        
+
   <div class="demo d-none" id="demo"><button type="button" id="btnDemo">Điền tài khoản demo (chỉ dùng khi phát triển)</button></div>
 </div>
 

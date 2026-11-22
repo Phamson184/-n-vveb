@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PharmaPro v2.0 – Kho FEFO & TT 20/2017</title>
+    <title>PharmaPro v2.0 – Kho FEFO & TT 18/2026/TT-BYT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
         rel="stylesheet">
@@ -88,7 +88,7 @@
                 <div class="nav-label">Kho dược & Pháp lý</div>
                 <a class="nav-item" href="products.html"><i class="fa-solid fa-pills"></i> Danh mục & DDI</a>
                 <a class="nav-item" href="inventory.html" data-roles="ADMIN,PHARMACIST,WAREHOUSE,CASHIER"><i
-                        class="fa-solid fa-boxes-stacked"></i> Kho FEFO & TT 20/2017</a>
+                        class="fa-solid fa-boxes-stacked"></i> Kho FEFO & TT 18/2026/TT-BYT</a>
                 <a class="nav-item" href="audit.html" data-roles="ADMIN"><i
                         class="fa-solid fa-clock-rotate-left"></i> Thanh tra Temporal</a>
             </div>
@@ -102,7 +102,7 @@
         <!-- KHU VỰC CHÍNH -->
         <div class="main flex-grow-1 d-flex flex-column">
             <header class="topbar d-flex align-items-center justify-content-between">
-                <div class="page-title" id="pageTitle">Kho FEFO, Lô cận date & Sổ TT 20/2017</div>
+                <div class="page-title" id="pageTitle">Kho FEFO, Lô cận date & Sổ TT 18/2026/TT-BYT</div>
                 <div class="user d-flex align-items-center gap-3">
                     <div class="text-end">
                         <div class="fw-semibold" id="userFullName">Đang tải...</div>
@@ -160,7 +160,7 @@
                     <li class="nav-item" role="presentation">
                         <button class="nav-link fw-semibold" id="tab-tt20-btn" data-bs-toggle="tab"
                             data-bs-target="#pane-tt20" type="button" role="tab">
-                            <i class="fa-solid fa-shield-halved me-1"></i> Sổ kiểm soát đặc biệt (TT 20/2017)
+                            <i class="fa-solid fa-shield-halved me-1"></i> Sổ kiểm soát đặc biệt (TT 18/2026/TT-BYT)
                         </button>
                     </li>
                 </ul>
@@ -283,12 +283,12 @@
                         </div>
                     </div>
 
-                    <!-- TAB 3: SỔ THUỐC KIỂM SOÁT ĐẶC BIỆT (TT 20/2017) -->
+                    <!-- TAB 3: SỔ THUỐC KIỂM SOÁT ĐẶC BIỆT (TT 18/2026/TT-BYT) -->
                     <div class="tab-pane fade" id="pane-tt20" role="tabpanel">
                         <div class="panel mb-4">
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                                 <div>
-                                    <h2 class="h6 fw-bold mb-0">Tồn kho thuốc kiểm soát đặc biệt (Thông tư 20/2017/TT-BYT)</h2>
+                                    <h2 class="h6 fw-bold mb-0">Tồn kho thuốc kiểm soát đặc biệt (Thông tư 18/2026/TT-BYT/TT-BYT)</h2>
                                     <div class="small text-muted">Đối chiếu tồn tủ khóa kép thực tế và ghi nhận biên bản kiểm kê trực tiếp</div>
                                 </div>
                                 <select class="form-select form-select-sm" id="selTt20Type" style="width:210px">
@@ -314,7 +314,7 @@
                                     </thead>
                                     <tbody id="tblTt20Body">
                                         <tr>
-                                            <td colspan="7" class="text-center text-muted py-4">Đang tải sổ TT 20/2017...</td>
+                                            <td colspan="7" class="text-center text-muted py-4">Đang tải sổ TT 18/2026/TT-BYT...</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -346,7 +346,7 @@
                                     </thead>
                                     <tbody id="tblTt20LogsBody">
                                         <tr>
-                                            <td colspan="7" class="text-center text-muted py-4">Đang tải nhật ký TT 20/2017...</td>
+                                            <td colspan="7" class="text-center text-muted py-4">Đang tải nhật ký TT 18/2026/TT-BYT...</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -358,7 +358,7 @@
         </div>
     </div>
 
-    <!-- MODAL KIỂM KÊ TỦ TRỰC TT 20/2017 -->
+    <!-- MODAL KIỂM KÊ TỦ TRỰC TT 18/2026/TT-BYT -->
     <div class="modal fade" id="modalTt20Audit" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -693,7 +693,7 @@
                 const res = await api('POST', '/inventory/controlled-audit', {
                     DrugID, BatchID, CabinetPhysicalStock, HandoverReportCode: HandoverReportCode || null
                 });
-                toast(res?.message || 'Đã ghi nhận biên bản kiểm kê tủ TT 20/2017.');
+                toast(res?.message || 'Đã ghi nhận biên bản kiểm kê tủ TT 18/2026/TT-BYT.');
                 tt20AuditModal?.hide();
                 const logRes = await api('GET', '/inventory/controlled-logs');
                 controlledLogs = Array.isArray(logRes?.logs) ? logRes.logs : [];
@@ -720,7 +720,7 @@
             const lbl = document.getElementById('lblBatchNote');
             const inp = document.getElementById('inpBatchNote');
             if (dObj && flag(dObj.IsControlled)) {
-                if (lbl) lbl.innerHTML = 'Mã Biên bản giao nhận Phụ lục IX (TT 20/2017) <span class="text-danger">*</span>';
+                if (lbl) lbl.innerHTML = 'Mã Biên bản giao nhận Phụ lục IX (TT 18/2026/TT-BYT) <span class="text-danger">*</span>';
                 if (inp && !inp.value.trim()) {
                     const dStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
                     inp.value = 'BBGN-TT20-' + dStr;
@@ -831,7 +831,7 @@
                 const logRes = await api('GET', '/inventory/controlled-logs');
                 controlledLogs = Array.isArray(logRes?.logs) ? logRes.logs : [];
                 renderControlledLogs();
-                toast('Đã cập nhật nhật ký TT 20/2017.');
+                toast('Đã cập nhật nhật ký TT 18/2026/TT-BYT.');
             } catch (err) {
                 toast(err.message, true);
             }
